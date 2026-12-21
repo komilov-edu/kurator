@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет куратора | Группа 1</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <div class="logo">К</div><div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+    <h1>Кабинет куратора</h1><p>Группа 1 · Прикладная математика и информатика</p>
+    <label for="username">Логин</label><input id="username" autocomplete="username" required placeholder="Введите логин"><label for="pass">Пароль</label><input id="pass" type="password" required autocomplete="current-password" placeholder="Введите пароль">
+    <button class="primary" type="submit">Войти в кабинет</button>
+    <small id="loginMsg">При первом входе задайте пароль. Он сохранится в этом браузере.</small>
+  </form>
+</section>
+<div id="appView" class="layout hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="logo small-logo">К</div><div><b>КУРАТОР</b><small>Группа 1 · 1 курс</small></div></div>
+    <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav>
+      <button class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+      <button class="nav-item" data-page="students"><span>♙</span>Список студентов</button>
+      <button class="nav-item" data-page="attendance"><span>✓</span>Посещаемость</button>
+      <button class="nav-item" data-page="grades"><span>▤</span>Успеваемость</button>
+      <button class="nav-item" data-page="schedule"><span>▦</span>Расписание</button>
+      <button class="nav-item" data-page="documents"><span>▣</span>Документы</button>
+      <button class="nav-item" data-page="announcements"><span>♢</span>Объявления</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span>Настройки</button>
+    </nav>
+    <button class="logout" id="logout">↪ Выйти</button>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuToggle" class="hamb">☰</button><div><div class="top-kicker">ЛИЧНЫЙ КАБИНЕТ</div><b id="pageTitle">Главная</b></div><div class="top-user"><span class="avatar">К</span><span>Куратор</span></div></header>
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="welcome"><div><div class="eyebrow light">ВАША ГРУППА · 2026–2027</div><h1>Добро пожаловать!</h1><p>Личное пространство куратора. Управляйте информацией о группе в одном месте.</p></div><div class="welcome-mark">01</div></div>
+        <div class="stats"><article><span>СТУДЕНТЫ</span><strong id="studentCount">0</strong><small>В списке группы</small></article><article><span>СПЕЦИАЛЬНОСТЬ</span><strong class="stat-text">ПМИ</strong><small>Прикладная математика и информатика</small></article><article><span>КУРС</span><strong>1</strong><small>Первый курс</small></article></div>
+        <div class="section-title"><div><div class="eyebrow">ОСНОВНЫЕ ДАННЫЕ</div><h2>Группа 1</h2></div><button class="primary" data-go="students">+ Добавить студента</button></div>
+        <div class="panel"><div class="panel-head"><h3>Последние добавленные студенты</h3><button class="text-button" data-go="students">Весь список →</button></div><div id="homeStudents" class="empty">Пока нет студентов. Нажмите «Добавить студента», чтобы начать.</div></div>
+        <div class="notice"><b>Напоминание</b><p>Данные сохраняются в хранилище браузера на этом устройстве. Сделайте резервную копию через раздел «Настройки».</p></div>
+      </section>
+      <section class="page" id="page-students"><div class="section-title"><div><div class="eyebrow">УЧЁТ ГРУППЫ</div><h2>Список студентов</h2><p>Добавляйте и редактируйте сведения о студентах.</p><p class="warning">Персональные данные храните только на защищённом устройстве. Не размещайте реальные сведения студентов в публичном репозитории.</p></div><button class="primary" id="addStudent">+ Добавить студента</button></div><div class="panel"><div class="toolbar"><input id="studentSearch" placeholder="Поиск по имени или фамилии…"><span id="studentTotal" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>Фото</th><th>№</th><th>Фамилия и имя</th><th>Телефон</th><th>Электронная почта</th><th></th></tr></thead><tbody id="studentsBody"></tbody></table></div><div id="studentsEmpty" class="empty">Список пока пуст.</div></div></section>
+      <section class="page" id="page-attendance"><div class="eyebrow">УЧЕБНЫЙ ПРОЦЕСС</div><h2>Посещаемость</h2><div class="panel"><p>Раздел для учёта посещаемости студентов.</p><div class="empty">Добавьте студентов в разделе «Список студентов». Таблицу посещаемости можно вести здесь в следующем обновлении.</div></div></section>
+      <section class="page" id="page-grades"><div class="eyebrow">УЧЕБНЫЙ ПРОЦЕСС</div><h2>Успеваемость</h2><div class="panel"><p>Раздел для контроля оценок и результатов обучения.</p><div class="empty">Добавьте студентов, чтобы подготовить ведомость успеваемости.</div></div></section>
+      <section class="page" id="page-schedule"><div class="eyebrow">ОРГАНИЗАЦИЯ</div><h2>Расписание</h2><div class="panel"><h3>Расписание занятий</h3><textarea id="scheduleText" placeholder="Введите расписание группы…" rows="8"></textarea><button class="primary" id="saveSchedule">Сохранить расписание</button><span id="scheduleSaved" class="saved"></span></div></section>
+      <section class="page" id="page-documents"><div class="eyebrow">ФАЙЛЫ И МАТЕРИАЛЫ</div><h2>Документы</h2><div class="panel"><p>Здесь можно хранить перечень важных документов и заметки о них.</p><textarea id="docsText" rows="8" placeholder="Например: список группы, протоколы, заявления…"></textarea><button class="primary" id="saveDocs">Сохранить заметки</button><span id="docsSaved" class="saved"></span></div></section>
+      <section class="page" id="page-announcements"><div class="eyebrow">СВЯЗЬ С ГРУППОЙ</div><h2>Объявления</h2><div class="panel"><textarea id="announcementText" rows="6" placeholder="Введите объявление или важное напоминание…"></textarea><button class="primary" id="saveAnnouncement">Сохранить объявление</button><div id="announcementList" class="announcement-list"></div></div></section>
+      <section class="page" id="page-settings"><div class="eyebrow">УПРАВЛЕНИЕ</div><h2>Настройки и резервная копия</h2><div class="panel"><h3>Экспорт данных</h3><p>Скачайте резервную копию студентов и заметок в формате JSON.</p><button class="primary" id="exportData">Скачать резервную копию</button><hr><h3>Импорт данных</h3><p>Восстановите данные из ранее скачанного JSON-файла.</p><input type="file" id="importFile" accept=".json,application/json"><hr><h3>Сменить пароль</h3><input id="newPassword" type="password" minlength="4" placeholder="Новый пароль"><button class="secondary" id="changePassword">Изменить пароль</button><span id="settingsMsg" class="saved"></span><hr><p class="warning">Важно: это статический сайт. Пароль и данные в браузере не являются надёжной защитой. Не вводите здесь чувствительные персональные сведения и не считайте GitHub Pages закрытым хранилищем.</p></div></section>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="studentModal"><form class="modal" id="studentForm"><button type="button" class="modal-close" id="closeModal">×</button><div class="eyebrow">КАРТОЧКА СТУДЕНТА</div><h2 id="modalTitle">Новый студент</h2><input type="hidden" id="studentId"><div class="form-grid">
+<label>Фамилия *</label><input id="lastName" required>
+<label>Имя *</label><input id="firstName" required>
+<label>Отчество</label><input id="middleName">
+<label>Фотография (имя файла или ссылка)</label><input id="photo" placeholder="img.jpg"><small class="photo-help">Например, положите фотографию img.jpg рядом с index.html или укажите ссылку на изображение.</small><label>Дата рождения</label><input id="birthDate" type="date">
+<label>Место рождения</label><input id="birthPlace" placeholder="Город, район">
+<label>Национальность</label><input id="nationality">
+<label>Телефон студента</label><input id="phone" type="tel">
+<label>Электронная почта</label><input id="email" type="email">
+<label>Адрес проживания</label><textarea id="address" rows="2"></textarea>
+<label>ФИО матери</label><input id="motherName">
+<label>ФИО отца</label><input id="fatherName">
+<label>Телефон отца</label><input id="fatherPhone" type="tel">
+<label>Какую школу закончил(а)</label><input id="school">
+<label>Интересы и хобби</label><textarea id="hobbies" rows="2"></textarea>
+<label>Дополнительная информация</label><textarea id="studentNote" rows="2"></textarea>
+</div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Отмена</button><button class="primary" type="submit">Сохранить</button></div></form></div>
+<script src="script.js"></script>
+</body></html>
